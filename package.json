@@ -1,0 +1,41 @@
+{
+  "name": "casa-del-pantano-web",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepare-photos": "node scripts/prepare-photos.mjs"
+  },
+  "dependencies": {
+    "date-fns": "^4.1.0",
+    "firebase-admin": "^13.0.1",
+    "ical-generator": "^8.1.1",
+    "lucide-react": "^0.475.0",
+    "next": "^15.2.4",
+    "next-auth": "^5.0.0-beta.25",
+    "node-ical": "^0.18.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "stripe": "^17.7.0",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.14",
+    "@types/node": "^22.13.10",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "eslint": "^9.22.0",
+    "eslint-config-next": "^15.2.4",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^4.0.14",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.9"
+  }
+}

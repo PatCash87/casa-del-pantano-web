@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+data/bookings.json
+data/pricing.json
+data/guest-guide.json
+.firebase/
+*.log
+*.tsbuildinfo
+.DS_Store

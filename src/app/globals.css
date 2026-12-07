@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Nordic-Mediterranean Editorial Luxury Palette */
+  --color-limestone: #F7F4EE;
+  --color-linen: #EFEAE0;
+  --color-pine: #233B2E;
+  --color-pine-deep: #192C22;
+  --color-terracotta: #B86346;
+  --color-terracotta-soft: #F3E4DE;
+  --color-charcoal: #1C1E1C;
+  --color-olive: #5A625A;
+  --color-hairline: #E5DFD3;
+
+  /* Editorial Typography */
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F7F4EE;
+    color: #1C1E1C;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #F7F4EE;
+    color: #1C1E1C;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+  }
+
+  ::selection {
+    background-color: #233B2E;
+    color: #F7F4EE;
+  }
+}
+
+/* Refined warm editorial scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F4EE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CFC7B8;
+  border-radius: 9999px;
+  border: 2px solid #F7F4EE;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A99F8D;
+}
+
+/* Custom calendar range helpers */
+.cal-day-selected-start {
+  background-color: #233B2E;
+  color: #F7F4EE;
+  border-radius: 9999px 0 0 9999px;
+}
+
+.cal-day-selected-end {
+  background-color: #233B2E;
+  color: #F7F4EE;
+  border-radius: 0 9999px 9999px 0;
+}
+
+.cal-day-selected-single {
+  background-color: #233B2E;
+  color: #F7F4EE;
+  border-radius: 9999px;
+}
+
+.cal-day-in-range {
+  background-color: #233B2E;
+  color: #F7F4EE;
+  border-radius: 0;
+}
+
+.cal-day-unavailable {
+  background-color: #EFEAE0;
+  color: #9A9E97;
+  text-decoration: line-through;
+  text-decoration-color: rgba(90, 98, 90, 0.45);
+}
+
+/* Subtle editorial fade animation */
+@keyframes fadeInSoft {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-soft {
+  animation: fadeInSoft 0.35s ease-out both;
+}
+
+/* Hide scrollbars cleanly for horizontal thumbnail strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

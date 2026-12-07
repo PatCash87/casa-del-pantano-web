@@ -1,0 +1,86 @@
+# Firebase App Hosting configuration for Casa del Pantano (casadelpantanoes.com)
+# Docs: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 80
+
+env:
+  # Public configuration
+  - variable: NEXT_PUBLIC_SITE_URL
+    value: https://casadelpantanoes.com
+    availability:
+      - BUILD
+      - RUNTIME
+
+  - variable: NEXT_PUBLIC_WHATSAPP_NUMBER
+    value: "34648404421"
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # Email sender & host allowlists (non-secret)
+  - variable: EMAIL_FROM
+    value: "Casa del Pantano <bookings@casadelpantanoes.com>"
+    availability:
+      - RUNTIME
+
+  - variable: ADMIN_ALLOWED_EMAILS
+    value: "patricke@gmail.com,clara.elliott.bauza@gmail.com"
+    availability:
+      - RUNTIME
+
+  - variable: HOST_NOTIFICATION_EMAILS
+    value: "patricke@gmail.com,clarabauza@hotmail.com"
+    availability:
+      - RUNTIME
+
+  # ---------------------------------------------------------------------------
+  # Secrets (Cloud Secret Manager)
+  # Create each secret with:
+  #   npx -y firebase-tools@latest apphosting:secrets:set <SECRET_NAME>
+  # Then uncomment the matching block below and push/deploy!
+  # ---------------------------------------------------------------------------
+
+  # - variable: AUTH_SECRET
+  #   secret: AUTH_SECRET
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: GOOGLE_CLIENT_ID
+  #   secret: GOOGLE_CLIENT_ID
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: GOOGLE_CLIENT_SECRET
+  #   secret: GOOGLE_CLIENT_SECRET
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: STRIPE_SECRET_KEY
+  #   secret: STRIPE_SECRET_KEY
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: STRIPE_WEBHOOK_SECRET
+  #   secret: STRIPE_WEBHOOK_SECRET
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: RESEND_API_KEY
+  #   secret: RESEND_API_KEY
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: AIRBNB_ICAL_URL
+  #   secret: AIRBNB_ICAL_URL
+  #   availability:
+  #     - RUNTIME
+  #
+  # - variable: LOCAL_MANAGER_EMAIL
+  #   secret: LOCAL_MANAGER_EMAIL
+  #   availability:
+  #     - RUNTIME
